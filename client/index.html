@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>IndoSaga Furniture - Premium Teak Wood Furniture</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+
+    <!-- Razorpay SDK -->
+    <script>
+      window.razorpayLoaded = new Promise((resolve, reject) => {
+        if (window.Razorpay) {
+          resolve(window.Razorpay);
+          return;
+        }
+
+        const script = document.createElement("script");
+        script.src = "https://checkout.razorpay.com/v1/checkout.js";
+        script.async = true;
+        script.defer = true;
+
+        script.onload = () => {
+          if (window.Razorpay) {
+            console.log("Razorpay SDK loaded successfully");
+            resolve(window.Razorpay);
+          } else {
+            reject(new Error("Razorpay SDK failed to initialize"));
+          }
+        };
+
+        script.onerror = () => {
+          console.error("Failed to load Razorpay SDK");
+          reject(new Error("Razorpay SDK failed to load"));
+        };
+
+        setTimeout(() => {
+          if (!window.Razorpay) {
+            reject(new Error("Razorpay SDK loading timeout"));
+          }
+        }, 10000);
+
+        document.head.appendChild(script);
+      });
+
+      window.razorpayLoaded.catch(console.error);
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Entry point -->
+    <script type="module" src="/src/main.jsx"></script>
+    <!-- Replit Dev Banner -->
+    <script src="https://replit.com/public/js/replit-dev-banner.js"></script>
+  </body>
+</html>
